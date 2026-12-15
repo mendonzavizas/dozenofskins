@@ -18,11 +18,12 @@
     { id: "isobody", name: "Isometric body", size: 256, desc: "Body in isometric projection." },
     { id: "mini", name: "Mini", size: 128, desc: "Chibi figure with toggleable layers." },
     { id: "drops", name: "Drops", size: 128, desc: "Figure with a drop shadow." },
+    { id: "minisideways", name: "Mini (sideways)", size: 128, desc: "Drops figure with a body at mini pixel size." },
   ];
   const IMG = TYPES.map(t => t.id);
   const ISO = ["3dpfp", "isohead", "isobust", "isobody"];
-  const BODYLIKE = ["bust", "body", "pfp", "mini", "drops"];
-  const AAABLE = [...ISO, "mini", "drops"];
+  const BODYLIKE = ["bust", "body", "pfp", "mini", "drops", "minisideways"];
+  const AAABLE = [...ISO, "mini", "drops", "minisideways"];
   const LAYERED = [...AAABLE, "bust", "body", "pfp"];
   const LAYERS = ["hat", "jacket", "sleeves", "pants", "lsleeve", "rsleeve", "lpants", "rpants"];
 
@@ -37,6 +38,7 @@
     { name: "yaw", kind: "num", min: -360, max: 360, types: ISO, vals: "-360 to 360", doc: "Camera rotation around the figure." },
     { name: "pitch", kind: "num", min: -90, max: 90, types: ISO, vals: "-90 to 90", doc: "Camera tilt." },
     { name: "layers", kind: "layers", types: LAYERED, vals: LAYERS.join(", "), doc: "Set to 0 to hide that skin layer." },
+    { name: "outline", kind: "sel", opts: ["on", "off"], def: "on", types: ["drops"], vals: "on, off", doc: "Darkened outline around the head, arms and legs." },
     { name: "aa", kind: "sel", opts: ["off", "1", "2", "3", "4"], types: AAABLE, vals: "off, 1 to 4", doc: "Anti-aliasing level." },
     { name: "priority", kind: "global", types: ["all"], vals: "digits, e.g. 213", doc: "Source order: 1 Mojang, 2 Ely.by, 3 TLauncher, 4 SKMedix, 5 Drasl, 6 Blessing Skin, 7 LittleSkin, 8 and 9 extra Blessing Skin servers when configured. Unlisted sources follow as fallbacks." },
     { name: "default", kind: "global", types: ["all"], vals: "404", doc: "Return 404 for unknown players instead of the Steve skin." },
@@ -46,6 +48,7 @@
     { name: "rotate", kind: "sel", opts: ["true", "false"], def: "true" },
     { name: "bg", kind: "text", ph: "transparent or RRGGBB" },
     { name: "cape", kind: "sel", opts: ["true", "false"], def: "true" },
+    { name: "layers", kind: "layers" },
   ];
 
   const ROUTES = [

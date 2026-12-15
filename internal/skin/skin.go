@@ -20,7 +20,7 @@ var (
 
 const (
 	MaxBytes     = 1024 * 1024
-	MaxDimension = 512 // HD skins: 64x64 times up to 8
+	MaxDimension = 1024 // HD skins: 64x64 times up to 16 (TLauncher serves 1024x512)
 	MinWidth     = 64
 	MinHeight    = 32
 )

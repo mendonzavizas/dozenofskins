@@ -12,7 +12,7 @@ go run ./cmd/overtheskins
 
 ## Endpoints
 
-Image types: `avatar`, `bust`, `body`, `pfp`, `3dpfp`, `isohead`, `isobust`, `isobody`, `mini`, `drops`.
+Image types: `avatar`, `bust`, `body`, `pfp`, `3dpfp`, `isohead`, `isobust`, `isobody`, `mini`, `drops`, `minisideways`.
 
 ```
 GET /{type}/{username|uuid}[/{size}][.png]  size 8-512 (or ?size=); a UUID works with or without dashes
@@ -32,10 +32,11 @@ Defaults: avatar 64, bust and body 100, pfp/mini/drops 128, 3dpfp and iso types 
 Query parameters:
 
 - `scale` (0.1-4), `x`, `y` (-2048..2048 px): zoom and move the figure inside the image.
-- `model=slim|classic`: override the arm model (body, bust, 3D, mini, drops).
-- `view=front|back`, `mirror=left|right`: bust, body, pfp, mini, drops.
+- `model=slim|classic`: override the arm model (body, bust, 3D, mini, drops, minisideways).
+- `outline=on|off`: drops only; `off` removes the darkened outline around the head, arms and legs.
+- `view=front|back`, `mirror=left|right`: bust, body, pfp, mini, drops, minisideways.
 - `yaw` (-360..360), `pitch` (-90..90): camera for 3dpfp and iso types.
-- `hat`, `jacket`, `sleeves`, `pants`, `lsleeve`, `rsleeve`, `lpants`, `rpants` (`0` hides): bust, body, pfp, 3D, mini, drops. `aa` (off, or 1-4): 3D, mini, drops.
+- `hat`, `jacket`, `sleeves`, `pants`, `lsleeve`, `rsleeve`, `lpants`, `rpants` (`0` hides): bust, body, pfp, 3D, mini, drops, minisideways. `aa` (off, or 1-4): 3D, mini, drops, minisideways.
 - `priority=213`: provider order by digit (1 Mojang, 2 Ely.by, 3 TLauncher, 4 SKMedix, 5 Drasl, 6 Blessing Skin, 7 LittleSkin); unlisted providers follow as fallbacks.
 - `default=404`: 404 for unknown players instead of the bundled Steve skin.
 
